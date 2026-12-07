@@ -10,17 +10,23 @@
 
 | 케이스 | makespan (s) | Colab 계산 시간 (s) | Validator | 결과 파일 |
 |---|---:|---:|---|---|
-| 01 | 796.59 | COLAB_01 | PASS | [`results/01/trajectory.csv`](results/01/trajectory.csv) |
-| 02 | 1,251.78 | COLAB_02 | PASS | [`results/02/trajectory.csv`](results/02/trajectory.csv) |
-| 03 | 1,124.10 | COLAB_03 | PASS | [`results/03/trajectory.csv`](results/03/trajectory.csv) |
-| 04 | 23,195.78 | COLAB_04 | PASS | [`results/04/trajectory.csv`](results/04/trajectory.csv) |
-| 05 | 69,427.37 | COLAB_05 | PASS | [`results/05/trajectory.csv`](results/05/trajectory.csv) |
-| 06 | 4,815.43 | COLAB_06 | PASS | [`results/06/trajectory.csv`](results/06/trajectory.csv) |
-| **합계** | **100,611.04** | COLAB_SUM | 6/6 | |
+| 01 | 796.59 | 23.5 | PASS | [`results/01/trajectory.csv`](results/01/trajectory.csv) |
+| 02 | 1,251.78 | 32.1 | PASS | [`results/02/trajectory.csv`](results/02/trajectory.csv) |
+| 03 | 1,124.10 | 57.2 | PASS | [`results/03/trajectory.csv`](results/03/trajectory.csv) |
+| 04 | 23,195.78 | 288.2 | PASS | [`results/04/trajectory.csv`](results/04/trajectory.csv) |
+| 05 | 69,427.37 | 264.1 | PASS | [`results/05/trajectory.csv`](results/05/trajectory.csv) |
+| 06 | 4,815.43 | 20.4 | PASS | [`results/06/trajectory.csv`](results/06/trajectory.csv) |
+| **합계** | **100,611.04** | **685.5** | 6/6 | |
 
 - 계산 시간 = 입력(STL) ~ `trajectory.csv` 출력, CPU 코어 1개 고정, 판정·설치 시간 제외.
-  Colab 은 COLAB_CPU 에서 [`colab/waam_colab_timing.ipynb`](colab/waam_colab_timing.ipynb) 로 측정했습니다 (출력 포함).
+  Colab 은 Google Colab CPU 런타임(Intel Xeon @ 2.20GHz, 2 vCPU, Python 3.13.18) 에서 [`colab/waam_colab_timing.ipynb`](colab/waam_colab_timing.ipynb) 로 측정했습니다 (출력 포함).
 - 각 파일의 sha256 은 [`results/SHA256SUMS`](results/SHA256SUMS) 에 있습니다 (`cd results && sha256sum -c SHA256SUMS`).
+- **노트북 출력에 대한 설명**: 올린 노트북은 2026-12-07 16:57(KST)에 그 시점의 입력 zip 으로 실행한 출력입니다.
+  그 zip 의 `expected.json` 은 05 의 이전 제출 파일(sha256 `59f2eb88…`, makespan 69,424.31) 기준이어서 05 가 `sha_match False` 로
+  표시됩니다. Colab 의 05 결과는 makespan 69,427.37, 층 최소 IoU 0.983108, PASS 로 최종 제출 `results/05` 와 같은 값입니다
+  (05 는 이후 "적층 조각 10,000개 초과 시 후처리 생략" 규칙으로 바꾸어, 기계와 무관하게 이 결과가 나오도록 했습니다).
+  01~04·06 은 sha256 까지 같습니다. 레포의 `colab/waam_colab_input.zip` 은 최종 코드·기대값으로 다시 묶은 것이며,
+  개발 PC 에서 이 zip 으로 6케이스 모두 `sha_match True` 를 확인했습니다.
 
 ## Colab 에서 재현
 
@@ -132,4 +138,7 @@ PYTHONPATH=judge_v102_src python scripts/judge_cli.py run 폴더 --output 폴더
 - 아주 얇은 가지(비드 폭보다 좁은 부분)는 경로로 채우기 어려워 IoU 여유를 크게 잡아야 할 수 있습니다.
 - 점선 고리의 끊긴 틈이 벽이 만나는 곳에 몰릴 수 있습니다. Validator 의 둥근 끝 부풀림 모델 기준으로 최적화했으므로,
   실제 WAAM 에서는 이 틈이 결함이 될 수 있습니다.
-- 도착·아크 켜기/끄기 대기(config 의 1 s)는 Validator 가 검사하지 않아 넣지 않았습니다.
+- `config.yaml` 의 아크 켜기·끄기 대기(`arc_on_time_s`·`arc_off_time_s` = 1 s, 적층 구간마다 2 s)는 Validator v1.0.2 가
+  검사하지 않아 궤적에 넣지 않았습니다 (호수킴 원본 기본값도 대기 없음). 점선 고리로 아크 켜는 횟수가 많아(04 약 12,700회,
+  05 약 22,500회), 대기를 넣으면 makespan 이 늘어납니다. 단순 추정(로봇마다 끝 시각 + 2 s × 적층 구간 수, 재최적화 없음):
+  01 약 907 / 02 약 1,396 / 03 약 1,358 / 04 약 34,090 / 05 약 85,319 / 06 약 5,559, 합계 약 128,630 (+27.8%).
