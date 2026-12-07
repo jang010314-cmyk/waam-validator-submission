@@ -1,0 +1,38 @@
+{
+ "01": {
+  "sha256": "962c21a379cc58180d9f3091916867c9a2e3aca0f83c2eb9244da14e0264200a",
+  "makespan": 796.589473,
+  "status": "PASS",
+  "local_seconds": 14.1
+ },
+ "02": {
+  "sha256": "cf2f84657712f28ccc0be06ba4d96bb53dc702fdc923ea29d80c3fa1b728f711",
+  "makespan": 1251.778115,
+  "status": "PASS",
+  "local_seconds": 17.5
+ },
+ "03": {
+  "sha256": "7ab6fc8b37e330c01b607a09d81334a32574283ca8dbd23ececf8318f842ffe8",
+  "makespan": 1124.097549,
+  "status": "PASS",
+  "local_seconds": 35.8
+ },
+ "04": {
+  "sha256": "965885d31913a210596a653ec68ac2ecda3973e884da84a2125df748ae91a3ed",
+  "makespan": 23195.784165,
+  "status": "PASS",
+  "local_seconds": 122.7
+ },
+ "05": {
+  "sha256": "eada5eaa82fb8f044bffa51594c90d487992fb21fa5521c5f7f0b4eb97b7509c",
+  "makespan": 69427.366781,
+  "status": "PASS",
+  "local_seconds": 168.0
+ },
+ "06": {
+  "sha256": "4aaf13bec31e4aa71cd6edc5864979dce648802c930bf0363cd8459484f57f77",
+  "makespan": 4815.431778,
+  "status": "PASS",
+  "local_seconds": 11.8
+ }
+}

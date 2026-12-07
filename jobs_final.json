@@ -1,0 +1,195 @@
+[
+ {
+  "n": "S02_prune",
+  "c": "02",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_SECTOR_OFFSET": "95",
+   "WAAM_PATH_DASH": "1.0",
+   "WAAM_PRUNE": "concentric7.0,concentric7.5,concentric8.0,mitre7.0,mitre7.5,mitre8.0,mitre7.0+fill,mitre7.5+fill,mitre8.0+fill,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial,concentric7.5+sliver"
+  },
+  "args": [
+   "exec",
+   "v102/solve_trim.py",
+   "{JOB}",
+   "{OUT}",
+   "--drop-dots",
+   "--trim-margin",
+   "0.0001",
+   "--v9",
+   "ready_cache,keep=0",
+   "--deadline",
+   "240",
+   "--guard",
+   "auto:170",
+   "--sched",
+   "--link-gap 0",
+   "--reuse-auto",
+   "20",
+   "--overlap",
+   "--variants",
+   "sp_r3c220balm5rp",
+   "--reuse"
+  ],
+  "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000"
+ },
+ {
+  "n": "S06_prune",
+  "c": "06",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_PATH_DASH": "1.0",
+   "WAAM_PRUNE": "sliver0.15,sliver0.3,sliver0.5,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial,mitre7.5+medial,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,mitre8.0,concentric7.5,concentric7.0,concentric7.5+sliver,mitre7.0,mitre7.5"
+  },
+  "args": [
+   "exec",
+   "v102/solve_trim.py",
+   "{JOB}",
+   "{OUT}",
+   "--drop-dots",
+   "--max-trim",
+   "16",
+   "--trim-margin",
+   "0.0001",
+   "--deadline",
+   "270",
+   "--v9",
+   "keep=0",
+   "--reuse",
+   "--add-variant",
+   "nlrp=sp_r1c160rp:--link-gap 0",
+   "--variants",
+   "nlrp"
+  ],
+  "post": "--max-trim 16 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000"
+ },
+ {
+  "n": "S01_prune",
+  "c": "01",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_SECTOR_OFFSET": "45",
+   "WAAM_PATH_DASH": "1.0",
+   "WAAM_PATH_DASH_JOIN": "1",
+   "WAAM_PRUNE": "concentric7.0,concentric7.5,concentric8.0,mitre7.0,mitre7.5,mitre8.0,mitre7.0+fill,mitre7.5+fill,mitre8.0+fill,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial"
+  },
+  "args": [
+   "exec",
+   "v102/solve_trim.py",
+   "{JOB}",
+   "{OUT}",
+   "--drop-dots",
+   "--trim-margin",
+   "0.0001",
+   "--v9",
+   "ready_cache,keep=0",
+   "--deadline",
+   "240",
+   "--guard",
+   "auto:170",
+   "--sched",
+   "--link-gap 0",
+   "--reuse-auto",
+   "20",
+   "--overlap",
+   "--variants",
+   "sp_r2c160m5a"
+  ],
+  "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000"
+ },
+ {
+  "n": "S05_prune",
+  "c": "05",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_PATH_DASH": "1.0",
+   "WAAM_PATH_DASH_JOIN": "1",
+   "WAAM_PRUNE": "concentric8.0,mitre8.0,mitre8.0+fill,linked8.0round,linked8.0mitre,sliver0.15,sliver0.3,sliver0.5"
+  },
+  "args": [
+   "solve",
+   "--overlap",
+   "--add-variant",
+   "nl112=sp_r1c160:--link-gap 0 --chunk 112",
+   "--deadline",
+   "270",
+   "--v9",
+   "ready_cache,keep=0",
+   "{JOB}",
+   "{OUT}",
+   "--variants",
+   "nl112"
+  ],
+  "post": "--max-trim 8 --margin 0.0006 --skip-runs-over 10000"
+ },
+ {
+  "n": "S04_c58",
+  "c": "04",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_PATH_DASH": "1.0"
+  },
+  "args": [
+   "solve",
+   "--overlap",
+   "--drop-dots-only",
+   "--sched",
+   "--chunk 58 --link-gap 0",
+   "--deadline",
+   "240",
+   "--v9",
+   "ready_cache,keep=0",
+   "{JOB}",
+   "{OUT}",
+   "--ls",
+   "0",
+   "--reuse",
+   "--variants",
+   "sp_r2c160m5a"
+  ],
+  "post": ""
+ },
+ {
+  "n": "S03_c100_o17.5",
+  "c": "03",
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.0005",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_SECTOR_OFFSET": "17.5"
+  },
+  "args": [
+   "exec",
+   "v102/solve_trim.py",
+   "{JOB}",
+   "{OUT}",
+   "--drop-dots",
+   "--trim-margin",
+   "0.0001",
+   "--v9",
+   "ready_cache,keep=0",
+   "--deadline",
+   "240",
+   "--guard",
+   "auto:170",
+   "--sched",
+   "--chunk 100 --link-gap 0",
+   "--reuse-auto",
+   "20",
+   "--overlap",
+   "--variants",
+   "sp_r2c160m5a"
+  ],
+  "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000"
+ }
+]

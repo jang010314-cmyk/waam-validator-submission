@@ -1,0 +1,240 @@
+{
+ "known": {
+  "02": {
+   "target_sha256": "1262d0f4ca60a7b0920afc80e9ca77a88f45c356d96b120e4df05787e3582962",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S02_prune",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_SECTOR_OFFSET": "95",
+    "WAAM_PATH_DASH": "1.0",
+    "WAAM_PRUNE": "concentric7.0,concentric7.5,concentric8.0,mitre7.0,mitre7.5,mitre8.0,mitre7.0+fill,mitre7.5+fill,mitre8.0+fill,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial,concentric7.5+sliver"
+   },
+   "args": [
+    "exec",
+    "v102/solve_trim.py",
+    "{JOB}",
+    "{OUT}",
+    "--drop-dots",
+    "--trim-margin",
+    "0.0001",
+    "--v9",
+    "ready_cache,keep=0",
+    "--deadline",
+    "240",
+    "--guard",
+    "auto:170",
+    "--sched",
+    "--link-gap 0",
+    "--reuse-auto",
+    "20",
+    "--overlap",
+    "--variants",
+    "sp_r3c220balm5rp",
+    "--reuse"
+   ],
+   "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000",
+   "expected_sha256": "cf2f84657712f28ccc0be06ba4d96bb53dc702fdc923ea29d80c3fa1b728f711"
+  },
+  "06": {
+   "target_sha256": "0b56e06778553992d12fb47031fff6dc12735d79bdcb49c39a7bb5c96eef12f1",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S06_prune",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_PATH_DASH": "1.0",
+    "WAAM_PRUNE": "sliver0.15,sliver0.3,sliver0.5,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial,mitre7.5+medial,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,mitre8.0,concentric7.5,concentric7.0,concentric7.5+sliver,mitre7.0,mitre7.5"
+   },
+   "args": [
+    "exec",
+    "v102/solve_trim.py",
+    "{JOB}",
+    "{OUT}",
+    "--drop-dots",
+    "--max-trim",
+    "16",
+    "--trim-margin",
+    "0.0001",
+    "--deadline",
+    "270",
+    "--v9",
+    "keep=0",
+    "--reuse",
+    "--add-variant",
+    "nlrp=sp_r1c160rp:--link-gap 0",
+    "--variants",
+    "nlrp"
+   ],
+   "post": "--max-trim 16 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000",
+   "expected_sha256": "4aaf13bec31e4aa71cd6edc5864979dce648802c930bf0363cd8459484f57f77"
+  },
+  "01": {
+   "target_sha256": "c82bfb68b3ee385230db769eab62236205de560ed85abe3ddf3a09d910e4e146",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S01_prune",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_SECTOR_OFFSET": "45",
+    "WAAM_PATH_DASH": "1.0",
+    "WAAM_PATH_DASH_JOIN": "1",
+    "WAAM_PRUNE": "concentric7.0,concentric7.5,concentric8.0,mitre7.0,mitre7.5,mitre8.0,mitre7.0+fill,mitre7.5+fill,mitre8.0+fill,linked7.5round,linked8.0round,linked7.5mitre,linked8.0mitre,linked7.5round+medial,linked8.0round+medial,linked7.5mitre+medial,linked8.0mitre+medial"
+   },
+   "args": [
+    "exec",
+    "v102/solve_trim.py",
+    "{JOB}",
+    "{OUT}",
+    "--drop-dots",
+    "--trim-margin",
+    "0.0001",
+    "--v9",
+    "ready_cache,keep=0",
+    "--deadline",
+    "240",
+    "--guard",
+    "auto:170",
+    "--sched",
+    "--link-gap 0",
+    "--reuse-auto",
+    "20",
+    "--overlap",
+    "--variants",
+    "sp_r2c160m5a"
+   ],
+   "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000",
+   "expected_sha256": "962c21a379cc58180d9f3091916867c9a2e3aca0f83c2eb9244da14e0264200a"
+  },
+  "05": {
+   "target_sha256": "c7ef0f6330b2da30cc1671f5e91471074fb1e6ca7e40027193380d6ef7ccad41",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S05_prune",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_PATH_DASH": "1.0",
+    "WAAM_PATH_DASH_JOIN": "1",
+    "WAAM_PRUNE": "concentric8.0,mitre8.0,mitre8.0+fill,linked8.0round,linked8.0mitre,sliver0.15,sliver0.3,sliver0.5"
+   },
+   "args": [
+    "solve",
+    "--overlap",
+    "--add-variant",
+    "nl112=sp_r1c160:--link-gap 0 --chunk 112",
+    "--deadline",
+    "270",
+    "--v9",
+    "ready_cache,keep=0",
+    "{JOB}",
+    "{OUT}",
+    "--variants",
+    "nl112"
+   ],
+   "post": "--max-trim 8 --margin 0.0006 --skip-runs-over 10000",
+   "expected_sha256": "eada5eaa82fb8f044bffa51594c90d487992fb21fa5521c5f7f0b4eb97b7509c"
+  },
+  "04": {
+   "target_sha256": "dc8ec2acec88920ae367ea4dc43bca71c65e0a2e7f2b00dc6efd2eca4742e56c",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S04_c58",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_PATH_DASH": "1.0"
+   },
+   "args": [
+    "solve",
+    "--overlap",
+    "--drop-dots-only",
+    "--sched",
+    "--chunk 58 --link-gap 0",
+    "--deadline",
+    "240",
+    "--v9",
+    "ready_cache,keep=0",
+    "{JOB}",
+    "{OUT}",
+    "--ls",
+    "0",
+    "--reuse",
+    "--variants",
+    "sp_r2c160m5a"
+   ],
+   "post": "",
+   "expected_sha256": "965885d31913a210596a653ec68ac2ecda3973e884da84a2125df748ae91a3ed"
+  },
+  "03": {
+   "target_sha256": "f5d5dcd1b9126f4a9b104f7913487ab47dc5304b9337a19d0bac284c02326769",
+   "config_sha256": "01c8d20c2589d75b4cae3d7a5a0e9f8e198260b432ddf356f66f70d89cec2180",
+   "name": "S03_c100_o17.5",
+   "env": {
+    "WAAM_SPEED_USE": "0.9875",
+    "WAAM_IOU_MARGIN": "0.0005",
+    "WAAM_MERGE_SHORT": "0.1",
+    "WAAM_SECTOR_OFFSET": "17.5"
+   },
+   "args": [
+    "exec",
+    "v102/solve_trim.py",
+    "{JOB}",
+    "{OUT}",
+    "--drop-dots",
+    "--trim-margin",
+    "0.0001",
+    "--v9",
+    "ready_cache,keep=0",
+    "--deadline",
+    "240",
+    "--guard",
+    "auto:170",
+    "--sched",
+    "--chunk 100 --link-gap 0",
+    "--reuse-auto",
+    "20",
+    "--overlap",
+    "--variants",
+    "sp_r2c160m5a"
+   ],
+   "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000",
+   "expected_sha256": "7ab6fc8b37e330c01b607a09d81334a32574283ca8dbd23ececf8318f842ffe8"
+  }
+ },
+ "general": {
+  "env": {
+   "WAAM_SPEED_USE": "0.9875",
+   "WAAM_IOU_MARGIN": "0.002",
+   "WAAM_MERGE_SHORT": "0.1",
+   "WAAM_MERGE_VCHECK": "7.2,8.8",
+   "WAAM_PATH_DASH": "1.0",
+   "WAAM_PRUNE_AUTO": "10"
+  },
+  "args": [
+   "exec",
+   "v102/solve_trim.py",
+   "{JOB}",
+   "{OUT}",
+   "--drop-dots",
+   "--trim-margin",
+   "0.0001",
+   "--v9",
+   "ready_cache,keep=0",
+   "--deadline",
+   "240",
+   "--guard",
+   "auto:170",
+   "--sched",
+   "--link-gap 0",
+   "--reuse-auto",
+   "20",
+   "--overlap"
+  ],
+  "post": "--max-trim 8 --margin 0.0006 --over-margin 0.0051 --skip-runs-over 10000"
+ }
+}

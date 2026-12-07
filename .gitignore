@@ -1,0 +1,14 @@
+# 가상환경·캐시
+.venv/
+venv/
+__pycache__/
+*.pyc
+# 실행 출력 (colab_run.py --out, waam_run.py OUTDIR)
+out/
+out_*/
+ent_*/
+*.log
+# 기타
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
